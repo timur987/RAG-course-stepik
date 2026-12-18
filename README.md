@@ -4,14 +4,20 @@
 
 ## Подготовка
 
-Установим зависимости:
+Установка зависимостей:
 ```bash
 uv sync
 ```
 
 ## Как запустить
 
-Непосредствено, запуск
+Запуск с тестовым
 ```bash
-uv run rag-course-stepik
+uv run rag-course-stepik -k 2 --query "Почему спасатели не могут приблизиться к семи молодым Ки-Лир, впавшим в кататонию в заброшенной шахте?"
 ```
+
+## Заимствования
+
+Примечение: код и данные для практики по RAG взяты из репозитория https://github.com/Dominion-Academy/RAG-Complete-Guide.git, исключительно в учебных целях.
+
+Стоп-слова для русского взяты отсюда: https://github.com/xiamx/node-nltk-stopwords/blob/master/data/stopwords/russian

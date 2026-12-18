@@ -7,7 +7,13 @@ authors = [
     { name = "Timur Gogolev", email = "timurns@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "dotenv>=0.9.9",
+    "openai>=3.74.0",
+    "pydantic>=2.14.4",
+    "pymorphy3>=2.0.6",
+    "pytest>=9.2.0",
+]
 
 [project.scripts]
 rag-course-stepik = "rag_course_stepik.main:main"
