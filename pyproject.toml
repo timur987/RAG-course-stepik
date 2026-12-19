@@ -16,7 +16,8 @@ dependencies = [
 ]
 
 [project.scripts]
-rag-course-stepik = "rag_course_stepik.main:main"
+run-query = "rag_course_stepik.main:main"
+run-eval = "rag_course_stepik.eval:main"
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]

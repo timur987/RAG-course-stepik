@@ -6,6 +6,7 @@ from rag_course_stepik.prompts import SYSTEM_PROMPT, USER_PROMPT
 from rag_course_stepik.models.input_message import InputMessage
 from rag_course_stepik.cli import parse_args
 from rag_course_stepik.factory import build_knowledge_store, build_retriever
+from rag_course_stepik.config import Config
 
 
 async def run():
@@ -15,7 +16,8 @@ async def run():
         print("use --query with your question for a RAG")
         return
 
-    knowledge_store = build_knowledge_store()
+    config = Config()
+    knowledge_store = build_knowledge_store(config)
     retriever = build_retriever(knowledge_store)
     config = Config()
     llm = LLM(
