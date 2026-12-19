@@ -1,29 +1,22 @@
-import argparse
 import asyncio
-from pathlib import Path
 
 from rag_course_stepik.config import Config
 from rag_course_stepik.llm import LLM
-from rag_course_stepik.word_storage import WordKnowledgeStorage
-from rag_course_stepik.word_retriever import WordRetriever
 from rag_course_stepik.prompts import SYSTEM_PROMPT, USER_PROMPT
 from rag_course_stepik.models.input_message import InputMessage
-
-data_path = Path(__file__).resolve().parent.parent.parent / "datasets/qi_lir_news/ru.txt"
+from rag_course_stepik.cli import parse_args
+from rag_course_stepik.factory import build_knowledge_store, build_retriever
 
 
 async def run():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("-k", default=3, type=int, help="Number of articles to retrieve")
-    parser.add_argument("--query", default="", type=str, help="Question for RAG system")
-    args = parser.parse_args()
+    args = parse_args()
 
     if not len(args.query):
         print("use --query with your question for a RAG")
         return
 
-    knowledge_store = WordKnowledgeStorage().load_documents_from_file(data_path)
-    retriever = WordRetriever(storage=knowledge_store)
+    knowledge_store = build_knowledge_store()
+    retriever = build_retriever(knowledge_store)
     config = Config()
     llm = LLM(
         base_url=config.llm_base_url,
@@ -33,7 +26,7 @@ async def run():
     )
 
     # Retrieval external knowledge to be used
-    external_knowledge = retriever.retrieve(args.query, top_k=args.k)
+    external_knowledge = retriever.retrieve(args.query, top_k=args.top_k)
     print("==== EXTERNAL KNOWLEDGE ====")
     for knowledge in external_knowledge:
         print(knowledge, end="\n")
